@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fintech Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">💳 Fintech Analytics</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Dashboard</a></li>
+                <li><a href="dashboard.html">Credit Risk</a></li>
+                <li><a href="#status" id="status-indicator">⚪ Checking...</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Financial Analytics Dashboard</h2>
+            <p>Real-time credit risk assessment & transaction analytics</p>
+        </section>
+
+        <!-- Health Status -->
+        <section class="card">
+            <h3>System Status</h3>
+            <div id="health-status" class="loading">Connecting to database...</div>
+        </section>
+
+        <!-- Summary Cards -->
+        <section class="grid grid-3">
+            <div class="card stat-card">
+                <h4>Total Users</h4>
+                <div class="stat-value" id="stat-users">-</div>
+                <p class="stat-label">Registered Users</p>
+            </div>
+            <div class="card stat-card">
+                <h4>Total Transactions</h4>
+                <div class="stat-value" id="stat-transactions">-</div>
+                <p class="stat-label">Aggregated Amount</p>
+            </div>
+            <div class="card stat-card">
+                <h4>Avg Transaction Value</h4>
+                <div class="stat-value" id="stat-avg">-</div>
+                <p class="stat-label">Per User</p>
+            </div>
+        </section>
+
+        <!-- Transactions Table -->
+        <section class="card">
+            <h3>Transaction Summary by User</h3>
+            <div class="table-responsive">
+                <table id="transactions-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Total Amount</th>
+                            <th>Age</th>
+                            <th>City</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-body">
+                        <tr><td colspan="5" class="loading">Loading data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Error Display -->
+        <div id="error-message" class="error-message" style="display:none;"></div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Fintech Analytics. Oracle 19c + Python + FastAPI</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

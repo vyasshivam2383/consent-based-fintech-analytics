@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Risk Assessment - Fintech Analytics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">💳 Fintech Analytics</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="dashboard.html" class="active">Credit Risk</a></li>
+                <li><a href="#status" id="status-indicator">⚪ Checking...</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Credit Risk Assessment</h2>
+            <p>User-by-user credit risk evaluation & classification</p>
+        </section>
+
+        <!-- Risk Distribution Summary -->
+        <section class="grid grid-3">
+            <div class="card stat-card risk-low">
+                <h4>Low Risk</h4>
+                <div class="stat-value" id="risk-low">-</div>
+                <p class="stat-label">Users (amount < ₹50K)</p>
+            </div>
+            <div class="card stat-card risk-medium">
+                <h4>Medium Risk</h4>
+                <div class="stat-value" id="risk-medium">-</div>
+                <p class="stat-label">Users (₹50K - ₹100K)</p>
+            </div>
+            <div class="card stat-card risk-high">
+                <h4>High Risk</h4>
+                <div class="stat-value" id="risk-high">-</div>
+                <p class="stat-label">Users (amount ≥ ₹100K)</p>
+            </div>
+        </section>
+
+        <!-- Risk Distribution Chart (if canvas available) -->
+        <section class="card">
+            <h3>Risk Distribution Chart</h3>
+            <canvas id="risk-chart" style="max-width: 100%; height: 300px;"></canvas>
+        </section>
+
+        <!-- Risk Assessment Table -->
+        <section class="card">
+            <h3>User Risk Assessment</h3>
+            <div class="table-responsive">
+                <table id="risk-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Total Amount</th>
+                            <th>Risk Level</th>
+                            <th>Age</th>
+                            <th>City</th>
+                        </tr>
+                    </thead>
+                    <tbody id="risk-body">
+                        <tr><td colspan="6" class="loading">Loading risk data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Error Display -->
+        <div id="error-message" class="error-message" style="display:none;"></div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Fintech Analytics. Oracle 19c + Python + FastAPI</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
